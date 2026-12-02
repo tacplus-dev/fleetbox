@@ -1,5 +1,5 @@
-# The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.7 at
-# 20261201-b0bbae9's digest, the 2.7 line's newest build (#11), in which this repository's gates (`just gates`: bash, git,
+# The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.7, at
+# the digest of the 2.7 line's newest build (#11, #19), in which this repository's gates (`just gates`: bash, git,
 # just and cargo, no container runtime) run unchanged; its Rust meets the Dockerfile's 1.100. fleetbox generates
 # nothing, so it is no tacplus project and has no tacplus.lock; the build pipeline (looper-build plan) reads this pin
 # the way it reads one. If it becomes a tacplus project, `tacplus pin` writes its tacplus.lock and this file goes. The
