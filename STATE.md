@@ -12,7 +12,7 @@ unhealthy after repeated crashes (`status.json`, `fleetbox health`). It exits 1 
 `--fail-fast` on any crash. Each service's log lines are prefixed with its name on stdout/stderr. Each service's
 config and secrets are rendered owner-only from the uni-config's YAML/JSON form. `just gates`: build and tests (unit
 tests and the binary's, against stand-in `sh` children). The repository pins its build image (`build.lock`, #9:
-tacplus build 2.7 by digest, Rust 1.100), so its gates run in that image as build jobs, or as a looper VM's local
+tacplus build 2.8 by digest, Rust 1.100), so its gates run in that image as build jobs, or as a looper VM's local
 builds (looper#71, looper#238), with no container runtime.
 
 The image (#2; docs/USER.md, The image): the fleetbox image (`Dockerfile`: the supervisor on the distroless Java 25
