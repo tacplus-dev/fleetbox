@@ -4,4 +4,4 @@
 # nothing, so it is no tacplus project and has no tacplus.lock; the build pipeline (looper-build plan) reads this pin
 # the way it reads one. If it becomes a tacplus project, `tacplus pin` writes its tacplus.lock and this file goes. The
 # nightly relock moves the digest; a new digest is a change like any other: it lands on the full gates.
-build_image: ghcr.io/tacplus-dev/tacplus/build:20261202-1ce1c7b@sha256:79099d9a0e9eaff70da9f98a07db40d3126bb5d486d25b68ecc0e48f82a3c00b
+build_image: ghcr.io/tacplus-dev/tacplus/build:20261201-b0bbae9@sha256:43dbe999db8090cfbb0eed5a0a5cf5970f6d75c6662fc4647111b10a5e08ada8
