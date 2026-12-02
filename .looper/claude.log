@@ -1,0 +1,85 @@
+= init
+= thinking_tokens
+= thinking_tokens
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git status; git diff; git log --oneline -5 origin/main; git fetch -q; git log --oneline -5 origin/main; git branch -r | head -30; /usr/local/bin/repo-looper --repo fleetbox --issue-text 19 | tail -30
+< On branch looper/fleetbox-19 Your branch is ahead of 'origin/main-green' by 3 commits.   (use "git push" to publish your local commits)  nothing to commit, working tree clean f9d9548 Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-19 223b82a Relock: the pinned images to their lines' newes...
+= thinking_tokens
+= thinking_tokens
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git log --oneline origin/main-green -3; git log --oneline origin/main-green..HEAD; git log --oneline -3 origin/looper/revert-f9d9548; git show origin/looper/revert-f9d9548 --stat | head -20; gh pr list --repo tacplus-dev/fleetbox --state all --limit ...
+< d91f243 Merge pull request #17 from tacplus-dev/looper/mr-fleetbox-11 4215506 STATE.md: the build image follows tacplus build 2.7 (#11) 2e4ba6e build.lock: follow tacplus build 2.7, the newest released line (#11) f9d9548 Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-19 223b82a Relock: t...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git reset -q --hard origin/main-green && git checkout origin/main -- build.lock 2>/dev/null; git diff --cached; grep -rn "b0bbae9\|20261201" --exclude-dir=.git . | grep -v HISTORY
+< diff --git a/build.lock b/build.lock index 68a202a..4c49d82 100644 --- a/build.lock +++ b/build.lock @@ -4,4 +4,4 @@  # nothing, so it is no tacplus project and has no tacplus.lock; the build pipeline (looper-build plan) reads this pin  # the way it reads one. If it becomes a tacplus project, `tacpl...
+Now fix the stale comment (the follow-up named last run), so the comment stops naming a build.
+> Read /var/lib/looper-cache/work/fleetbox/issues/19/build.lock
+< 1	# The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.7 at 2	# 20261201-b0bbae9's digest, the 2.7 line's newest build (#11), in which this repository's gates (`just gates`: bash, git, 3	# just and cargo, no container runtime) run unchanged; its Rust meets...
+> Grep build.lock|build_image
+< PROPOSALS.md:20:- **`rust-version` in Cargo.toml.** The Dockerfile builds on Rust 1.100 and `build.lock` (#9) pins a build image ROADMAP.md:14:- Pin the build image with a build.lock (#9; tacplus-dev/looper#73). Hub, on its recommendation with Jody's standing agreement (tp-act-on-recommendations), 2...
+> Edit /var/lib/looper-cache/work/fleetbox/issues/19/build.lock
+< The file /var/lib/looper-cache/work/fleetbox/issues/19/build.lock has been updated successfully. (file state is current in your context — no need to Read it back)
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; sed -n 10,20p STATE.md
+< SIGKILL, and reaps every child and orphan. It restarts a crashed service with exponential backoff and reports it unhealthy after repeated crashes (`status.json`, `fleetbox health`). It exits 1 if the kernel dies, or with `--fail-fast` on any crash. Each service's log lines are prefixed with its name...
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git add build.lock && git commit -q -F - <<'EOF' build.lock: relock the build image to the 2.7 line's newest build, 20261202-1ce1c7b (#19)  The nightly scan of 2026-12-02 found the pin behind its line: 20261201-b0bbae9 → 20261202-1ce1c7b, the 2.7 lin...
+< Author identity unknown  *** Please tell me who you are.  Run    git config --global user.email "you@example.com"   git config --global user.name "Your Name"  to set your account's default identity. Omit --global to set the identity only in this repository.  fatal: empty ident name (for <looper-19@l...
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; kill 3574034; git log -3 --format='%an <%ae> | %cn <%ce>' origin/main
+< /bin/bash: line 1: kill: (3574034) - No such process tacplus-merger[bot] <362487963+tacplus-merger[bot]@users.noreply.github.com> | GitHub <noreply@github.com> jodydadescott <jody@thescottsweb.com> | jodydadescott <jody@thescottsweb.com> jodydadescott <jody@thescottsweb.com> | jodydadescott <jody@th...
+> Bash cat /tmp/build19.log
+< [2026-12-02T15:48:17Z] FATAL uncommitted changes: commit them first; --build builds your HEAD as committed
+= thinking_tokens
+= thinking_tokens
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git log -1 --format='%an <%ae>' 223b82a; git log -1 --format='%an <%ae>' 2e4ba6e
+< jodydadescott <jody@thescottsweb.com> tacplus-looper[bot] <tacplus-looper[bot]@users.noreply.github.com>
+I'm committing the relock again on top of main-green, using the looper's git identity, and then starting a local build.
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; git config user.name 'tacplus-looper[bot]'; git config user.email 'tacplus-looper[bot]@users.noreply.github.com'; git commit -q -F - <<'EOF' build.lock: relock the build image to the 2.7 line's newest build, 20261202-1ce1c7b (#19)  The nightly scan o...
+< bbc3445 build.lock: relock the build image to the 2.7 line's newest build, 20261202-1ce1c7b (#19) d91f243 Merge pull request #17 from tacplus-dev/looper/mr-fleetbox-11 3587324
+> Bash for i in $(seq 1 55); do kill -0 3587324 2>/dev/null || break; sleep 10; done; tail -15 /tmp/build19.log
+= task_started
+= task_notification
+< [2026-12-02T15:48:28Z] checkpoint of #19 (a build) pushed to looper/fleetbox-19:  4 files changed, 294 insertions(+), 4 deletions(-) [2026-12-02T15:48:28Z] build requested: fleetbox bbc3445, the gates full (no gates.yaml) the local build of fleetbox bbc3445, the gates full on base d91f243, in the bu...
+> Bash for i in $(seq 1 57); do kill -0 3587324 2>/dev/null || break; sleep 10; done; tail -5 /tmp/build19.log
+= task_started
+= task_notification
+< [2026-12-02T15:48:28Z] checkpoint of #19 (a build) pushed to looper/fleetbox-19:  4 files changed, 294 insertions(+), 4 deletions(-) [2026-12-02T15:48:28Z] build requested: fleetbox bbc3445, the gates full (no gates.yaml) the local build of fleetbox bbc3445, the gates full on base d91f243, in the bu...
+> Bash for i in $(seq 1 57); do kill -0 3587324 2>/dev/null || break; sleep 10; done; tail -4 /tmp/build19.log; tail -5 /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723101.log
+= task_started
+= task_notification
+< the local build of fleetbox bbc3445, the gates full on base d91f243, in the build image it pins, on this looper VM: its full log is /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723101.log it is waiting for a build slot: all 2 of this looper VM's (LOO...
+> Bash for i in $(seq 1 57); do kill -0 3587324 2>/dev/null || break; sleep 10; done; tail -3 /tmp/build19.log; tail -5 /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723101.log
+= task_started
+= task_notification
+< [2026-12-02T15:58:30Z] waiting for the local build's verdict: running since 10m [2026-12-02T16:08:30Z] waiting for the local build's verdict: running since 20m [2026-12-02T16:18:30Z] waiting for the local build's verdict: running since 30m still waiting for a build slot: 1981s so far still waiting f...
+> Bash for i in $(seq 1 57); do kill -0 3587324 2>/dev/null || break; sleep 10; done; tail -3 /tmp/build19.log; tail -5 /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723101.log
+= task_started
+= task_notification
+< [2026-12-02T16:28:30Z] waiting for the local build's verdict: running since 40m it took build slot 2 of 2 after 2647s waiting verdict: success: the gates full passed  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s  [2026-12-02T16:34:10Z] verdict: pass v...
+= thinking_tokens
+= thinking_tokens
+The local full gates passed on the new pin. Next I'm opening the merge request with `--land`.
+> Bash cd /var/lib/looper-cache/work/fleetbox/issues/19; grep -c "test result: ok" /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723101.log; grep "test result" /var/lib/looper-cache/work/fleetbox/runs/20261202T154738Z-issue-19/builds/20261202T154828Z-2912723...
+< 4 test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s test result: ok...
+> Bash for i in $(seq 1 57); do kill -0 1229624 2>/dev/null || break; sleep 10; done; tail -6 /tmp/land19.log
+= task_started
+= task_notification
+< [2026-12-02T16:34:22Z] the gates full (no gates.yaml) on your commits rebased onto main-green d91f243, the last main the rolling check found green: green already, in this run's local build of bbc3445 (the same tree, the same gates): not built again [2026-12-02T16:34:28Z] checkpoint of #19 (merge req...
+> Bash /usr/local/bin/repo-looper --repo fleetbox --issue 19 --checkpoint "Done: the relock landed again as bbc3445 on main-green d91f243 (merge request #23). It is a new commit, not f9d9548, which the rolling check reverted in #22: main went red while pulling the image ('no space left on device', the buil...
+< [2026-12-02T16:34:48Z] checkpoint of #19 (a step) pushed to looper/fleetbox-19:  5 files changed, 707 insertions(+), 4 deletions(-)
+I've landed the relock again: merge request #23 (https://github.com/tacplus-dev/fleetbox/pull/23) is open as commit `bbc3445`, based on main-green `d91f243`. Issue #19 stays open until #23 merges; the run after that writes the summary comment and closes it.
+
+- **Why it came back:** after #20 merged (as `f9d9548`), the rolling check found main red and opened #22 to revert it. The build failed with "no space left on device" while Docker was pulling the new image, so the build container exited 125 before any gate ran. That looks like a lack of disk space on the machine that ran the check, not a problem with the new pin. I haven't confirmed that.
+- **What I did:** I started the branch again from main-green and made a new commit rather than reusing `f9d9548`, which the merger refuses. It pins the build image at `20261202-1ce1c7b@sha256:79099d9a…`, the 2.7 line's newest build. It also changes the comment at the top of `build.lock` so it no longer names a specific build, because that went out of date with every nightly relock.
+- **Build:** the full gates passed on this VM in the new image (64 and 8 tests). The image pulled without trouble here, but this run can't tell whether the check's machine has enough disk space now. If not, #23 could fail the same way after it merges.
+- **Unchanged:** the scan listed no CI tool advisories, there's no release, so there's no patch or backport, and no handlers were touched. I've saved a checkpoint saying what's left.
+= success: I've landed the relock again: merge request #23 (https://github.com/tacplus-dev/fleetbox/pull/23) is open as commit `bbc3445`, based on main-green `d91f243`. Issue #19 stays open until #23 merges; the run after that writes the summary comment and closes it.
+
+- **Why it came back:** after #20 merged (as `f9d9548`), the rolling check found main red and opened #22 to revert it. The build failed with "no space left on device" while Docker was pulling the new image, so the build container exited 125 before any gate ran. That looks like a lack of disk space on the machine that ran the check, not a problem with the new pin. I haven't confirmed that.
+- **What I did:** I started the branch again from main-green and made a new commit rather than reusing `f9d9548`, which the merger refuses. It pins the build image at `20261202-1ce1c7b@sha256:79099d9a…`, the 2.7 line's newest build. It also changes the comment at the top of `build.lock` so it no longer names a specific build, because that went out of date with every nightly relock.
+- **Build:** the full gates passed on this VM in the new image (64 and 8 tests). The image pulled without trouble here, but this run can't tell whether the check's machine has enough disk space now. If not, #23 could fail the same way after it merges.
+- **Unchanged:** the scan listed no CI tool advisories, there's no release, so there's no patch or backport, and no handlers were touched. I've saved a checkpoint saying what's left.
+= usage: {"claude-opus-5-5":{"inputTokens":38,"outputTokens":5821,"cacheReadInputTokens":634680,"cacheCreationInputTokens":27039,"webSearchRequests":0,"costUSD":0.45982,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":1157,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}}

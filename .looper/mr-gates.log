@@ -1,0 +1,383 @@
+the local build of fleetbox bbc3445, the gates full, on this looper VM: the same tree as bbc3445
+local build of fleetbox bbc3445, the gates full on base d91f243, in ghcr.io/tacplus-dev/tacplus/build:20261202-1ce1c7b@sha256:79099d9a0e9eaff70da9f98a07db40d3126bb5d486d25b68ecc0e48f82a3c00b (container looper-vm-fleetbox-bbc3445c5a50-3590375)
+waiting for a build slot: all 2 of this looper VM's (LOOPER_VM_BUILDS) are taken: looper#15 69a4077, looper#342 2699613
+in the queue: 2 repositories ahead of it (looper, fleet-seatrials)
+still waiting for a build slot: 60s so far
+still waiting for a build slot: 120s so far
+still waiting for a build slot: 180s so far
+still waiting for a build slot: 240s so far
+still waiting for a build slot: 300s so far
+still waiting for a build slot: 360s so far
+still waiting for a build slot: 420s so far
+still waiting for a build slot: 480s so far
+still waiting for a build slot: 540s so far
+still waiting for a build slot: 600s so far
+still waiting for a build slot: 660s so far
+still waiting for a build slot: 720s so far
+still waiting for a build slot: 780s so far
+still waiting for a build slot: 840s so far
+still waiting for a build slot: 900s so far
+still waiting for a build slot: 960s so far
+still waiting for a build slot: 1020s so far
+still waiting for a build slot: 1080s so far
+still waiting for a build slot: 1140s so far
+still waiting for a build slot: 1200s so far
+still waiting for a build slot: 1260s so far
+still waiting for a build slot: 1320s so far
+still waiting for a build slot: 1380s so far
+still waiting for a build slot: 1440s so far
+still waiting for a build slot: 1500s so far
+in the queue: 1 repository ahead of it (fleet-seatrials)
+still waiting for a build slot: 1560s so far
+still waiting for a build slot: 1620s so far
+still waiting for a build slot: 1680s so far
+still waiting for a build slot: 1740s so far
+still waiting for a build slot: 1800s so far
+still waiting for a build slot: 1861s so far
+still waiting for a build slot: 1921s so far
+still waiting for a build slot: 1981s so far
+still waiting for a build slot: 2041s so far
+still waiting for a build slot: 2101s so far
+still waiting for a build slot: 2161s so far
+still waiting for a build slot: 2221s so far
+still waiting for a build slot: 2281s so far
+still waiting for a build slot: 2341s so far
+still waiting for a build slot: 2401s so far
+still waiting for a build slot: 2461s so far
+still waiting for a build slot: 2521s so far
+still waiting for a build slot: 2581s so far
+still waiting for a build slot: 2641s so far
+took build slot 2 of 2 after 2647s waiting
+its build image through the ghcr.io cache: us-central1-docker.pkg.dev/tacplus-ci/ghcr/tacplus-dev/tacplus/build:20261202-1ce1c7b@sha256:79099d9a0e9eaff70da9f98a07db40d3126bb5d486d25b68ecc0e48f82a3c00b
+crates through the proxy sparse+https://crates-p7ucbmym6a-uc.a.run.app/index/ (/var/lib/looper-cache/builds/fleetbox-NoWyNs/.cargo/config.toml)
+its own container runtime: dockerd in docker:29.10.1-dind@sha256:fbbc96e0af32cdc190aff92ba97a1281a115351a723afe21af78879cc55126b0 (container looper-vm-fleetbox-bbc3445c5a50-3590375-docker), the gates' DOCKER_HOST unix:///var/lib/looper-cache/builds/fleetbox-NoWyNs/docker/docker.sock
+Go modules through the cache https://us-central1-go.pkg.dev/tacplus-ci/go, falling back to proxy.golang.org
+Maven artifacts through the cache https://us-central1-maven.pkg.dev/tacplus-ci/maven
+[2026-12-02T16:34:00Z] gates: fleetbox bbc3445c5a50bc0c66b49b0d7f21065861d4643d: just gates
+test -z "$(git ls-files target)" || { echo "check-tracked: target/ is build output and must not be committed" >&2; exit 1; }
+cargo build --all-targets --locked
+   Compiling rustversion v1.0.23
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling quote v1.0.47
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling simdutf8 v0.1.5
+   Compiling scopeguard v1.2.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling signal-hook v0.3.18
+   Compiling num-traits v0.2.19
+   Compiling unicode-width v0.2.3
+   Compiling serde v1.0.229
+   Compiling arraydeque v0.5.1
+   Compiling serde_json v1.0.154
+   Compiling anstyle v1.0.14
+   Compiling smallvec v1.16.6
+   Compiling encoding_rs v0.8.44
+   Compiling annotate-snippets v0.12.18
+   Compiling syn v3.0.10
+   Compiling granit-parser v2.2.0
+   Compiling rustix v1.1.6
+   Compiling base64 v0.23.1
+   Compiling memchr v2.8.3
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling getrandom v0.4.3
+   Compiling nohash-hasher v0.2.0
+   Compiling itoa v1.0.19
+   Compiling linux-raw-sys v0.12.1
+   Compiling bitflags v2.13.2
+   Compiling encoding_rs_io v0.1.8
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling serde-saphyr v2.2.0
+   Compiling serde_derive v1.0.229
+   Compiling tempfile v3.27.0
+   Compiling fleetbox v0.1.0 (/var/lib/looper-cache/builds/fleetbox-NoWyNs/src)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.75s
+cargo test --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/fleetbox/1bc0dce9112a8b07/out/fleetbox-1bc0dce9112a8b07)
+
+running 64 tests
+test config::tests::reads_the_json_form_too ... ok
+test config::tests::a_manifest_without_config_needs_no_uni_config ... ok
+test config::tests::never_quotes_the_document_in_an_error ... ok
+test config::tests::refuses_a_missing_secret_and_a_missing_uni_config ... ok
+test image::tests::exposes_the_gateways_ports_alone ... ok
+test image::tests::copies_each_services_files_from_its_image_by_digest ... ok
+test config::tests::renders_each_services_config_and_secrets_owner_only ... ok
+test image::tests::copies_the_manifest_where_the_supervisor_reads_it ... ok
+test image::tests::refuses_a_binary_no_copy_puts_in_the_box ... ok
+test image::tests::gives_the_box_its_longest_readiness_chain_to_start ... ok
+test image::tests::refuses_a_service_with_nothing_to_copy ... ok
+test image::tests::refuses_an_unknown_field ... ok
+test image::tests::refuses_a_gateway_with_no_port_or_not_in_the_manifest ... ok
+test image::tests::refuses_another_version ... ok
+test image::tests::refuses_a_service_the_manifest_does_not_have_or_lacks ... ok
+test init::tests::a_password_is_random_and_long ... ok
+test image::tests::runs_as_the_unprivileged_user_with_the_supervisor_as_entrypoint_and_its_health ... ok
+test init::tests::defaults_are_the_gateway_on_8443_on_localhost ... ok
+test init::tests::files_go_to_the_directorys_owner ... ok
+test image::tests::refuses_an_image_that_is_not_by_digest ... ok
+test image::tests::starts_from_the_fleetbox_image_by_digest ... ok
+test init::tests::refuses_options_a_file_would_misread ... ok
+test init::tests::refuses_a_directory_that_is_not_there ... ok
+test init::tests::compose_refuses_a_gateway_the_manifest_lacks_or_with_no_port ... ok
+test init::tests::compose_runs_the_box_from_the_config_directory_as_its_owner ... ok
+test init::tests::compose_publishes_the_configs_port_on_the_gateways ... ok
+test image::tests::refuses_a_path_or_image_a_dockerfile_would_misread ... ok
+test image::tests::refuses_copies_onto_each_other_or_onto_the_box ... ok
+test init::tests::replaces_a_symlink_rather_than_writing_through_it ... ok
+test init::tests::the_uni_config_carries_the_domain_and_the_gateways_port ... ok
+test init::tests::start_sh_runs_apples_container_without_the_keys_it_lacks ... ok
+test init::tests::writes_nothing_for_a_bad_manifest_or_options ... ok
+test logs::tests::keeps_bytes_that_are_not_utf8 ... ok
+test logs::tests::prefixes_each_line_with_the_service_name ... ok
+test manifest::tests::backoff_doubles_up_to_its_maximum ... ok
+test manifest::tests::parses_a_fleet ... ok
+test manifest::tests::refuses_an_unknown_field ... ok
+test manifest::tests::refuses_another_version ... ok
+test manifest::tests::refuses_what_cannot_run ... ok
+test init::tests::stop_sh_stops_the_box_within_its_grace_period_and_removes_it ... ok
+test init::tests::the_scripts_say_when_there_is_no_runtime ... ok
+test init::tests::start_sh_runs_the_box_on_the_first_runtime_found_as_compose_yaml_does ... ok
+test readiness::tests::exec_is_ready_on_exit_0 ... ok
+test readiness::tests::http_is_ready_on_2xx_only ... ok
+test readiness::tests::tcp_is_ready_once_the_port_accepts ... ok
+test manifest::tests::starts_the_kernel_first_then_each_service_after_its_dependencies ... ok
+test init::tests::start_sh_maps_the_owner_to_itself_under_rootless_podman ... ok
+fleetbox | starting kernel, flaky, the kernel (kernel) first
+fleetbox | kernel started (pid 1466)
+fleetbox | starting kernel, the kernel (kernel) first
+fleetbox | starting kernel, stuck, the kernel (kernel) first
+fleetbox | kernel: cannot start /nonexistent/kernel: No such file or directory (os error 2)
+fleetbox | the kernel (kernel) died: cannot start /nonexistent/kernel: No such file or directory (os error 2): stopping every service
+fleetbox | failed: the kernel (kernel) died: cannot start /nonexistent/kernel: No such file or directory (os error 2)
+fleetbox | kernel started (pid 1475)
+test supervisor::tests::exits_non_zero_when_the_kernel_cannot_start ... ok
+fleetbox | starting kernel, a, the kernel (kernel) first
+fleetbox | kernel started (pid 1490)
+test init::tests::the_scripts_take_the_runtime_and_the_name_from_the_environment ... ok
+fleetbox | starting kernel, a, flaky, the kernel (kernel) first
+fleetbox | kernel started (pid 1499)
+test init::tests::rerunning_regenerates_everything_but_the_admin_account ... ok
+test init::tests::writes_the_config_directory_from_a_test_fleet ... ok
+fleetbox | starting kernel, stuck, the kernel (kernel) first
+fleetbox | kernel started (pid 1510)
+fleetbox | starting kernel, a, b, the kernel (kernel) first
+fleetbox | kernel started (pid 1519)
+fleetbox | kernel ready
+fleetbox | flaky started (pid 1527)
+fleetbox | kernel ready
+fleetbox | stuck started (pid 1535)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 100ms (1 crashes in a row)
+fleetbox | kernel ready
+fleetbox | a started (pid 1542)
+fleetbox | kernel ready
+fleetbox | a started (pid 1551)
+fleetbox | kernel ready
+fleetbox | stuck started (pid 1560)
+fleetbox | a ready
+fleetbox | a ready
+fleetbox | flaky started (pid 1571)
+fleetbox | flaky exited 3
+fleetbox | flaky crashed: exited 3 (--fail-fast): stopping every service
+fleetbox | stopping a with SIGTERM
+a | Terminated
+fleetbox | a stopped: exited 0
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | failed: flaky crashed: exited 3 (--fail-fast)
+test supervisor::tests::fail_fast_exits_on_the_first_crash ... ok
+fleetbox | starting kernel, a, b, the kernel (kernel) first
+fleetbox | kernel started (pid 1584)
+fleetbox | flaky started (pid 1613)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 200ms (2 crashes in a row)
+test readiness::tests::exec_that_hangs_is_killed_and_not_ready ... ok
+fleetbox | starting kernel, deaf, the kernel (kernel) first
+fleetbox | kernel started (pid 1652)
+fleetbox | kernel ready
+fleetbox | deaf started (pid 1669)
+fleetbox | deaf ready
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping deaf with SIGTERM
+fleetbox | kernel exited 7
+fleetbox | the kernel (kernel) died: exited 7: stopping every service
+fleetbox | stopping a with SIGTERM
+a | Terminated
+fleetbox | a stopped: exited 0
+fleetbox | failed: the kernel (kernel) died: exited 7
+test supervisor::tests::exits_non_zero_when_the_kernel_dies ... ok
+fleetbox | starting kernel, a, b, the kernel (kernel) first
+fleetbox | kernel started (pid 1716)
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+fleetbox | kernel ready
+test supervisor::tests::reports_starting_until_every_service_is_ready ... ok
+fleetbox | a started (pid 1730)
+fleetbox | starting kernel, flaky, the kernel (kernel) first
+fleetbox | kernel started (pid 1738)
+fleetbox | flaky started (pid 1741)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 400ms (3 crashes in a row)
+fleetbox | flaky is unhealthy: 3 crashes in a row
+fleetbox | kernel ready
+fleetbox | flaky started (pid 1762)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 100ms (1 crashes in a row)
+fleetbox | kernel ready
+fleetbox | a started (pid 1780)
+fleetbox | a ready
+fleetbox | b started (pid 1814)
+fleetbox | flaky started (pid 1826)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 200ms (2 crashes in a row)
+fleetbox | a ready
+fleetbox | b started (pid 1849)
+fleetbox | b ready
+fleetbox | received SIGINT
+fleetbox | stopping every service with SIGINT
+fleetbox | stopping b with SIGINT
+fleetbox | b stopped: exited 0
+fleetbox | stopping a with SIGINT
+fleetbox | a stopped: exited 0
+fleetbox | stopping kernel with SIGINT
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::forwards_sigint ... ok
+fleetbox | starting kernel, a, b, the kernel (kernel) first
+fleetbox | kernel started (pid 1892)
+fleetbox | b ready
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping b with SIGTERM
+b | Terminated
+fleetbox | b stopped: exited 0
+fleetbox | stopping a with SIGTERM
+a | Terminated
+fleetbox | a stopped: exited 0
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::forwards_sigterm_and_stops_in_reverse_order ... ok
+fleetbox | flaky started (pid 1940)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 400ms (3 crashes in a row)
+fleetbox | flaky is unhealthy: 3 crashes in a row
+fleetbox | flaky started (pid 1976)
+fleetbox | flaky ready
+fleetbox | kernel ready
+fleetbox | a started (pid 2033)
+fleetbox | a ready
+fleetbox | b started (pid 2081)
+fleetbox | stuck not ready within 1s
+fleetbox | stuck killed by signal 9
+fleetbox | stuck restarts in 100ms (1 crashes in a row)
+fleetbox | stuck not ready within 1s
+fleetbox | stuck not ready within 1s: stopping every service
+fleetbox | stopping stuck with SIGTERM
+fleetbox | stuck stopped: killed by signal 15
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | failed: stuck not ready within 1s
+test supervisor::tests::fail_fast_exits_when_a_service_is_never_ready ... ok
+fleetbox | flaky started (pid 2125)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 400ms (4 crashes in a row)
+fleetbox | b ready
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping b with SIGTERM
+b | Terminated
+fleetbox | b stopped: exited 0
+fleetbox | stopping a with SIGTERM
+a | Terminated
+fleetbox | a stopped: exited 0
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::starts_the_kernel_first_and_each_service_once_its_dependencies_are_ready ... ok
+fleetbox | stuck started (pid 2147)
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping stuck with SIGTERM
+fleetbox | stuck stopped: killed by signal 15
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::a_service_never_ready_is_killed_and_restarted ... ok
+test readiness::tests::wait_ready_waits_until_it_passes_or_times_out ... ok
+fleetbox | deaf did not stop within 1s: killing it
+fleetbox | deaf stopped: killed by signal 9
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::kills_a_service_that_does_not_stop_within_its_timeout ... ok
+fleetbox | flaky started (pid 2186)
+fleetbox | flaky exited 3
+fleetbox | flaky restarts in 400ms (5 crashes in a row)
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::restarts_a_crashed_service_with_backoff_and_reports_it_unhealthy ... ok
+fleetbox | flaky is healthy again
+fleetbox | received SIGTERM
+fleetbox | stopping every service with SIGTERM
+fleetbox | stopping flaky with SIGTERM
+fleetbox | flaky stopped: killed by signal 15
+fleetbox | stopping kernel with SIGTERM
+kernel | Terminated
+fleetbox | kernel stopped: exited 0
+fleetbox | stopped
+test supervisor::tests::a_service_that_runs_again_is_healthy_again ... ok
+
+test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+
+     Running unittests src/main.rs (target/debug/build/fleetbox/95c39d76f9526d8f/out/fleetbox-95c39d76f9526d8f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/binary.rs (target/debug/build/fleetbox/139cbdd7dfcf85dc/out/binary-139cbdd7dfcf85dc)
+
+running 8 tests
+test with_no_mount_init_says_where_the_config_directory_goes ... ok
+test a_bad_manifest_exits_2_before_anything_starts ... ok
+test image_writes_the_boxs_build_context_from_its_lock_and_manifest ... ok
+test init_writes_a_config_directory_and_keeps_its_admin_account ... ok
+test sigint_stops_it_too ... ok
+test a_services_last_lines_arrive_before_it_exits ... ok
+test fail_fast_exits_1_on_a_crash ... ok
+test runs_a_box_and_stops_it_on_sigterm ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+   Doc-tests fleetbox
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[2026-12-02T16:34:10Z] verdict: pass
+verdict: success: the gates full passed
