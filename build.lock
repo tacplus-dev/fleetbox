@@ -1,7 +1,8 @@
-# The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.7 at
-# 20261201-b0bbae9's digest, the 2.7 line's newest build (#11), in which this repository's gates (`just gates`: bash, git,
-# just and cargo, no container runtime) run unchanged; its Rust meets the Dockerfile's 1.100. fleetbox generates
-# nothing, so it is no tacplus project and has no tacplus.lock; the build pipeline (looper-build plan) reads this pin
-# the way it reads one. If it becomes a tacplus project, `tacplus pin` writes its tacplus.lock and this file goes. The
-# nightly relock moves the digest; a new digest is a change like any other: it lands on the full gates.
-build_image: ghcr.io/tacplus-dev/tacplus/build:20261202-1ce1c7b@sha256:79099d9a0e9eaff70da9f98a07db40d3126bb5d486d25b68ecc0e48f82a3c00b
+# The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.8 at
+# 20261202-7b5a97d's digest, the newest build of the newest released line (v2.8.0; #18), in which this repository's
+# gates (`just gates`: bash, git, just and cargo, no container runtime) run unchanged; its Rust meets the Dockerfile's
+# 1.100. fleetbox generates nothing, so it is no tacplus project and has no tacplus.lock; the build pipeline
+# (looper-build plan) reads this pin the way it reads one. If it becomes a tacplus project, `tacplus pin` writes its
+# tacplus.lock and this file goes. The nightly relock moves the digest; a new digest is a change like any other: it
+# lands on the full gates.
+build_image: ghcr.io/tacplus-dev/tacplus/build:20261202-7b5a97d@sha256:94122edc10408bb0805862dad60b83c5a0be4255c35389d42c23618a37090118

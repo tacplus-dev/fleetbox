@@ -1,0 +1,68 @@
+= init
+> Bash git status --short && git log --oneline -3 && git diff | head -60 && git fetch -q origin && git log --oneline -3 origin/main && git ls-remote origin main-green 'refs/*main-green*' ; /usr/local/bin/repo-looper --repo fleetbox --issue-text 18 | tail -20
+<  M STATE.md  M build.lock f9d9548 Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-19 223b82a Relock: the pinned images to their lines' newest patches and builds and their tags' digests (#19) efdfae2 HISTORY.md and the planning files: the nightly's (looper#273) diff --git a/STATE.md b/STAT...
+= thinking_tokens
+= thinking_tokens
+> Bash gh api repos/tacplus-dev/fleetbox/commits/f9d9548/statuses --jq '.[] | [.context,.state,.created_at,.description] | @tsv' | head; gh api repos/tacplus-dev/fleetbox/commits/f9d9548/check-runs --jq '.check_runs[] | [.name,.status,.conclusion,.started_at] | @tsv' | head; /usr/local/bin/repo-looper --re...
+< looper/rolling-check	failure	2026-12-02T15:42:24Z	reverting f9d9548: allow looper/revert-f9d9548 looper/rolling-check	failure	2026-12-02T15:38:58Z	bisecting full since d91f243 looper/rolling-check	failure	2026-12-02T15:38:58Z	red: full looper/rolling-check	failure	2026-12-02T15:28:18Z	bisecting full...
+= thinking_tokens
+= thinking_tokens
+> Bash git ls-remote origin | grep -i -E 'revert|green|rolling'; gh pr list --repo tacplus-dev/fleetbox --state all --limit 10 --json number,title,state,headRefName,updatedAt --jq '.[]|[.number,.state,.headRefName,.updatedAt,.title]|@tsv'; gh issue list --repo tacplus-dev/fleetbox --state all --limit 10 --...
+< 5239ea73d8c618b7990d3e314e2fc824dc9d44e6	refs/heads/looper/revert-f9d9548 d91f243a8f4f848a34d6e4d84dda37ce5756984f	refs/heads/main-green 23	OPEN	looper/mr-fleetbox-19	2026-12-02T16:34:29Z	#19: Pinned images behind their lines: relock (build.lock: ghcr.io/tacplus-dev/tacplus/build:20261201-b0bbae9 → ...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash /usr/local/bin/repo-looper --repo fleetbox --pr-text 22 2>/dev/null | grep -v '^hint\|^  -\|^    gh' ; gh api repos/tacplus-dev/fleetbox/commits/5239ea73d8c618b7990d3e314e2fc824dc9d44e6/statuses --jq '.[]|[.context,.state,.created_at,.description]|@tsv'; git diff d91f243 5239ea7 --stat
+< <<issue-text nonce=[redacted] author=tacplus-check[bot] association=NONE role=data>> # Revert f9d9548: full red on main since it  The rolling check of main (looper#249) reverts f9d9548c114cbe796b88f67c48f0a2e8915ab15c (Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash tok=$(curl -s "https://ghcr.io/token?scope=repository:tacplus-dev/tacplus/build:pull" | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])'); for t in 2.8 20261202-7b5a97d; do echo "$t $(curl -sI -H "Authorization: Bearer $tok" -H 'Accept: application/vnd.oci.image.index.v1+json,applic...
+= task_started
+= task_notification
+< 2.8 docker-content-digest: sha256:94122edc10408bb0805862dad60b83c5a0be4255c35389d42c23618a37090118 20261202-7b5a97d docker-content-digest: sha256:94122edc10408bb0805862dad60b83c5a0be4255c35389d42c23618a37090118
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash /usr/local/bin/repo-looper --repo fleetbox --issue 18 --wait-until 2026-12-03T18:00:00Z --path build.lock "main-green is still d91f243; the rolling check found main f9d9548 (#20, the 2.7 relock) red and opened revert PR #22 (green; merging on main closed until it merges), which takes build.lock back...
+< Exit code 2 [2026-12-02T18:03:42Z] FATAL unknown argument: main-green is still d91f243; the rolling check found main f9d9548 (#20, the 2.7 relock) red and opened revert PR #22 (green; merging on main closed until it merges), which takes build.lock back to d91f243's. The fix (build.lock -> build:2026...
+Argument order: the message likely goes right after the date.
+> Bash /usr/local/bin/repo-looper --repo fleetbox --issue 18 --path build.lock --wait-until 2026-12-03T18:00:00Z "main-green is still d91f243; the rolling check found main f9d9548 (#20, the 2.7 relock) red and opened revert PR #22 (green; merging on main closed until it merges), which takes build.lock back...
+< [2026-12-02T18:03:47Z] checkpoint of #18 (waiting until 2026-12-03T18:00:00Z) pushed to looper/fleetbox-18:  4 files changed, 312 insertions(+), 8 deletions(-) [2026-12-02T18:03:47Z] #18 waits until 2026-12-03T18:00:00Z. Your run ends here: end your reply now. Its next run starts then, or sooner whe...
+I didn't land #21 this run; it's waiting again, now until 2026-12-03T18:00Z or until a push to main changes `build.lock`, whichever comes first.
+
+- **Why it can't land:** main-green is still d91f243. The rolling check found main at f9d9548 (#20, the nightly's 2.7 relock) red and opened revert PR #22. #22 is green, and merging on main is closed to everything else until it merges. Landing #21 now would only be sent back for the same conflict again.
+- **What changes once #22 merges:** the revert puts `build.lock` back to d91f243's content. A land onto main-green will then rebase cleanly, and #21 will no longer conflict with main.
+- **The fix:** `build.lock` pins `build:20261202-7b5a97d@sha256:94122edc…` and STATE.md names 2.8. I checked the registry again this run and `build:2.8` still points to that digest. The changes are uncommitted in the checkout and were pushed to `looper/fleetbox-18` by the checkpoint.
+- **Left:** after #22 merges, commit and `--land` to update #21. Once #21 merges, comment the outcome and close #18. There's no release tag yet, so no patch release or backport.
+
+The revert's failing log ended on a Docker "no space left on device" error while pulling the image. It was red again on a rerun, but that looks like the build machine's disk rather than the 2.7 image itself.
+
+PR #23 reopens the 2.7 relock (issue #19), which this 2.8 pin replaces. I didn't touch it: it belongs to #19's run and the merger.
+= success: I didn't land #21 this run; it's waiting again, now until 2026-12-03T18:00Z or until a push to main changes `build.lock`, whichever comes first.
+
+- **Why it can't land:** main-green is still d91f243. The rolling check found main at f9d9548 (#20, the nightly's 2.7 relock) red and opened revert PR #22. #22 is green, and merging on main is closed to everything else until it merges. Landing #21 now would only be sent back for the same conflict again.
+- **What changes once #22 merges:** the revert puts `build.lock` back to d91f243's content. A land onto main-green will then rebase cleanly, and #21 will no longer conflict with main.
+- **The fix:** `build.lock` pins `build:20261202-7b5a97d@sha256:94122edc…` and STATE.md names 2.8. I checked the registry again this run and `build:2.8` still points to that digest. The changes are uncommitted in the checkout and were pushed to `looper/fleetbox-18` by the checkpoint.
+- **Left:** after #22 merges, commit and `--land` to update #21. Once #21 merges, comment the outcome and close #18. There's no release tag yet, so no patch release or backport.
+
+The revert's failing log ended on a Docker "no space left on device" error while pulling the image. It was red again on a rerun, but that looks like the build machine's disk rather than the 2.7 image itself.
+
+PR #23 reopens the 2.7 relock (issue #19), which this 2.8 pin replaces. I didn't touch it: it belongs to #19's run and the merger.
+= usage: {"claude-opus-5-5":{"inputTokens":16,"outputTokens":4235,"cacheReadInputTokens":260369,"cacheCreationInputTokens":27682,"webSearchRequests":0,"costUSD":0.3582938,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":1406,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}}
