@@ -1,0 +1,29 @@
+= init
+> Bash cd /builds/looper/fleetbox/issues/2; git status --short; git fetch -q origin; git log --oneline -3 origin/main; gh issue view 2 --repo tacplus-dev/fleetbox --json labels -q '.labels[].name'; ls .github/workflows 2>/dev/null; /usr/local/bin/repo-looper --repo fleetbox --issue-text 2 | tail -20
+< f9d9548 Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-19 223b82a Relock: the pinned images to their lines' newest patches and builds and their tags' digests (#19) efdfae2 HISTORY.md and the planning files: the nightly's (looper#273) approved feature looper:in-progress  This issue stays ...
+Nothing has changed: no looper:workflows label, no push to main since f9d9548, no new comment, and no workflow on main. Backing off again.
+> Bash cd /builds/looper/fleetbox/issues/2; /usr/local/bin/repo-looper --repo fleetbox --issue 2 --wait-until 2026-12-07T00:00:00Z "Code merged (7b4b1ca..374234e). Woken by the back-off's end only: #2 still lacks looper:workflows, no push to main since f9d9548, no new comment, and no one has pushed the wor...
+< [2026-12-06T04:34:17Z] checkpoint of #2 (waiting until 2026-12-07T00:00:00Z) pushed to looper/fleetbox-2:  2 files changed, 530 insertions(+) [2026-12-06T04:34:17Z] #2 waits until 2026-12-07T00:00:00Z. Your run ends here: end your reply now. Its next run starts then, or sooner when something changes...
+= thinking_tokens
+= thinking_tokens
+Issue #2 is still stuck on the same thing, so I changed nothing this run and set it to wait until 2026-12-07T00:00:00Z.
+
+- **Still missing:** #2 doesn't have the `looper:workflows` label. Without it, GitHub won't let the looper add `.github/workflows/image.yml`, and no one has pushed that file by hand either.
+- **Nothing else changed:** main hasn't moved since f9d9548 and nobody has commented since the last run.
+- **What's done:** the image's code (the Dockerfile, `fleetbox image`, `image/smoke.sh` and the test lock) has been on main since 7b4b1ca..374234e.
+- **Not shown yet:** the issue's "Done when" (the image builds in CI from a test lock and the supervisor starts in it) needs that workflow. Neither image has ever been built, because the looper's runner has no Docker.
+
+The checkpoint pushed "2 files changed, 530 insertions" to `looper/fleetbox-2`, even though my checkout showed no changes. I didn't check what those two files are; they went only to that branch, not to main.
+
+**To unblock it:** a member with write access adds `looper:workflows` to #2, or pushes the workflow themselves (its full text is in issuecomment-7087416742). Adding the label wakes the issue straight away. The next run then adds the workflow, lands it, waits on its first run on main, fixes whatever the smoke test turns up, and closes the issue.
+= success: Issue #2 is still stuck on the same thing, so I changed nothing this run and set it to wait until 2026-12-07T00:00:00Z.
+
+- **Still missing:** #2 doesn't have the `looper:workflows` label. Without it, GitHub won't let the looper add `.github/workflows/image.yml`, and no one has pushed that file by hand either.
+- **Nothing else changed:** main hasn't moved since f9d9548 and nobody has commented since the last run.
+- **What's done:** the image's code (the Dockerfile, `fleetbox image`, `image/smoke.sh` and the test lock) has been on main since 7b4b1ca..374234e.
+- **Not shown yet:** the issue's "Done when" (the image builds in CI from a test lock and the supervisor starts in it) needs that workflow. Neither image has ever been built, because the looper's runner has no Docker.
+
+The checkpoint pushed "2 files changed, 530 insertions" to `looper/fleetbox-2`, even though my checkout showed no changes. I didn't check what those two files are; they went only to that branch, not to main.
+
+**To unblock it:** a member with write access adds `looper:workflows` to #2, or pushes the workflow themselves (its full text is in issuecomment-7087416742). Adding the label wakes the issue straight away. The next run then adds the workflow, lands it, waits on its first run on main, fixes whatever the smoke test turns up, and closes the issue.
+= usage: {"claude-opus-5-5":{"inputTokens":6,"outputTokens":1159,"cacheReadInputTokens":104725,"cacheCreationInputTokens":34546,"webSearchRequests":0,"costUSD":0.320517,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":103,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}}
