@@ -1,0 +1,69 @@
+= init
+> Bash cd /builds/looper/fleetbox/issues/18; git fetch -q origin; git log --oneline -5 origin/main; git log --oneline -3 origin/main-green 2>/dev/null; git diff; /usr/local/bin/repo-looper --repo fleetbox --issue-text 18 | tail -30
+< f9d9548 Merge pull request #20 from tacplus-dev/looper/mr-fleetbox-19 223b82a Relock: the pinned images to their lines' newest patches and builds and their tags' digests (#19) efdfae2 HISTORY.md and the planning files: the nightly's (looper#273) d91f243 Merge pull request #17 from tacplus-dev/looper...
+> Bash cd /builds/looper/fleetbox/issues/18; gh pr list --repo tacplus-dev/fleetbox --state all --json number,title,state,headRefName,updatedAt,mergeable --limit 10; gh pr checks 22 --repo tacplus-dev/fleetbox 2>&1 | head; gh pr view 22 --repo tacplus-dev/fleetbox --json state,reviewDecision,mergeStateStat...
+< [{"headRefName":"looper/mr-fleetbox-19","mergeable":"MERGEABLE","number":23,"state":"OPEN","title":"#19: Pinned images behind their lines: relock (build.lock: ghcr.io/tacplus-dev/tacplus/build:20261201-b0bbae9 → ghcr.io/tacplus-dev/tacplus/build:20261202-1ce1c7b)","updatedAt":"2026-12-02T16:34:29Z"}...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash T=$(curl -s "https://ghcr.io/token?scope=repository:tacplus-dev/tacplus/build:pull" | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["token"])'); for t in 2.8 20261202-7b5a97d; do printf "%s " $t; curl -sI -H "Authorization: Bearer $T" -H 'Accept: application/vnd.oci.image.index.v1+json, ...
+< 2.8 docker-content-digest: sha256:1fc5d49ab17d1f9423bc85ed3118d67e5068bca7792854ce9fbf7288256efd30 20261202-7b5a97d docker-content-digest: sha256:94122edc10408bb0805862dad60b83c5a0be4255c35389d42c23618a37090118 ['20261204-a8fbe26', '20261204-0ced08c', '20261204-6bcad81', '20261204-51c7be6', '20261...
+> Bash T=$(curl -s "https://ghcr.io/token?scope=repository:tacplus-dev/tacplus/build:pull" | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["token"])'); for t in $(curl -s -H "Authorization: Bearer $T" "https://ghcr.io/v2/tacplus-dev/tacplus/build/tags/list?n=2000" | python3 -I -c 'import sys,js...
+= task_started
+= task_notification
+< 2.8.0 sha256:2b40f0b31b3143153bfb13f19f61bf5f591184687a846fe4662e4d34ec249911 2.8 sha256:1fc5d49ab17d1f9423bc85ed3118d67e5068bca7792854ce9fbf7288256efd30 2.8.1 sha256:1de1cfdf7d02d44509bcb6ae48668ec28cbb86b7568006b29aa3db265c39723d 20261205-1559042 sha256:1fc5d49ab17d1f9423bc85ed3118d67e5068bca77928...
+> Bash T=$(curl -s "https://ghcr.io/token?scope=repository:tacplus-dev/tacplus/build:pull" | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["token"])'); A='Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manife...
+< 2026-12-02T22:29:04Z ['RUSTUP_HOME=/usr/local/rustup', 'RUST_VERSION=1.100.1', 'TACPLUS_CONTAINER=1', 'TACPLUS_IMAGE=build', 'TACPLUS_LINE=2.8', 'RUST_NIGHTLY=nightly-2026-10-15'] {'dev.tacplus.apt-refresh': '47531575855-1', 'org.opencontainers.image.description': "tacplus base plus protoc and every...
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+= thinking_tokens
+> Bash cd /builds/looper/fleetbox/issues/18; sed -i 's/20261202-7b5a97d@sha256:94122edc10408bb0805862dad60b83c5a0be4255c35389d42c23618a37090118/20261205-1559042@sha256:1fc5d49ab17d1f9423bc85ed3118d67e5068bca7792854ce9fbf7288256efd30/; s/^# 20261202-7b5a97d'"'"'s digest/# 20261205-1559042'"'"'s digest/' bui...
+< # The build image of tacplus-dev/fleetbox, by digest (#9; looper#71, looper#73): tacplus build 2.8 at # 20261205-1559042's digest, the newest build of the newest released line (v2.8; #18), in which this repository's # gates (`just gates`: bash, git, just and cargo, no container runtime) run unchange...
+> Bash cd /builds/looper/fleetbox/issues/18; /usr/local/bin/repo-looper --repo fleetbox --issue 18 --wait-until 2026-12-07T18:00:00Z --path build.lock "main-green is still d91f243 and main f9d9548 (#20, the red 2.7 relock); revert PR #22 (green, BLOCKED) is still unmerged on 2026-12-06, so a land still con...
+< [2026-12-06T04:36:36Z] FATAL unknown argument: main-green is still d91f243 and main f9d9548 (#20, the red 2.7 relock); revert PR #22 (green, BLOCKED) is still unmerged on 2026-12-06, so a land still conflicts on build.lock. build:2.8 moved: the checkout now pins build:20261205-1559042@sha256:1fc5d49...
+Argument order matters; putting `--path` last.
+> Bash cd /builds/looper/fleetbox/issues/18; /usr/local/bin/repo-looper --repo fleetbox --issue 18 --wait-until 2026-12-07T18:00:00Z "main-green is still d91f243 and main f9d9548 (#20, the red 2.7 relock); revert PR #22 (green, BLOCKED) is still unmerged on 2026-12-06, so a land still conflicts on build.lo...
+< [2026-12-06T04:36:42Z] checkpoint of #18 (waiting until 2026-12-07T18:00:00Z) pushed to looper/fleetbox-18:  4 files changed, 338 insertions(+), 8 deletions(-) [2026-12-06T04:36:42Z] #18 waits until 2026-12-07T18:00:00Z. Your run ends here: end your reply now. Its next run starts then, or sooner whe...
+= thinking_tokens
+= thinking_tokens
+#18 still can't land. Nothing has changed on main since the last run: main is still at f9d9548, the red 2.7 relock, and main-green is still at d91f243. The revert PR #22 passes its checks but has been blocked and unmerged since 2026-12-02. Until it merges, landing conflicts on build.lock.
+
+**Done this run:** `build:2.8` had moved on to a newer build, so I updated the 2.8 pin in the checkout. build.lock now pins `ghcr.io/tacplus-dev/tacplus/build:20261205-1559042@sha256:1fc5d49a…`, which is what `build:2.8` resolved to on 2026-12-06. Its Rust is 1.100.1, which still meets the Dockerfile's 1.100. STATE.md already names 2.8. Nothing is committed yet and no build has run.
+
+**Waiting:** the checkpoint is pushed to `looper/fleetbox-18`. The issue backs off until 2026-12-07T18:00Z, or sooner if a push to main changes build.lock (which is what merging #22 does). The push reported 4 files and 338 inserted lines; I only changed build.lock and STATE.md, and I didn't check what the other two files are.
+
+**Left:**
+1. Once #22 merges: check `build:2.8` again, commit build.lock and then STATE.md on its own, and land to update MR #21.
+2. Once MR #21 merges: comment the outcome and close #18.
+
+#22 has been stuck for 4 days, so it probably needs someone to unblock it or move main-green.
+= success: #18 still can't land. Nothing has changed on main since the last run: main is still at f9d9548, the red 2.7 relock, and main-green is still at d91f243. The revert PR #22 passes its checks but has been blocked and unmerged since 2026-12-02. Until it merges, landing conflicts on build.lock.
+
+**Done this run:** `build:2.8` had moved on to a newer build, so I updated the 2.8 pin in the checkout. build.lock now pins `ghcr.io/tacplus-dev/tacplus/build:20261205-1559042@sha256:1fc5d49a…`, which is what `build:2.8` resolved to on 2026-12-06. Its Rust is 1.100.1, which still meets the Dockerfile's 1.100. STATE.md already names 2.8. Nothing is committed yet and no build has run.
+
+**Waiting:** the checkpoint is pushed to `looper/fleetbox-18`. The issue backs off until 2026-12-07T18:00Z, or sooner if a push to main changes build.lock (which is what merging #22 does). The push reported 4 files and 338 inserted lines; I only changed build.lock and STATE.md, and I didn't check what the other two files are.
+
+**Left:**
+1. Once #22 merges: check `build:2.8` again, commit build.lock and then STATE.md on its own, and land to update MR #21.
+2. Once MR #21 merges: comment the outcome and close #18.
+
+#22 has been stuck for 4 days, so it probably needs someone to unblock it or move main-green.
+= usage: {"claude-opus-5-5":{"inputTokens":18,"outputTokens":5185,"cacheReadInputTokens":311235,"cacheCreationInputTokens":29291,"webSearchRequests":0,"costUSD":0.400347,"contextWindow":1000000,"maxOutputTokens":128000,"thinkingTokens":1300,"canonicalModel":"claude-opus-5-5","provider":"firstParty","costBasis":"list"}}
